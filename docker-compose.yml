@@ -1,0 +1,22 @@
+# Стандартная карта сетевых портов для команды (Web + Backend + Reverse Proxy)
+# - 80 / 443 : Nginx Reverse Proxy (продакшен / локальный прокси)
+# - 3000     : Web Frontend (Next.js App Router, SSR/ISR)
+# - 8000     : Backend API Gateway (/api/v1)
+# - 8081     : Mobile Metro Bundler (запускается на хосте через Expo)
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_APP_URL=http://localhost:3000
+      - NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api/v1
+      - BACKEND_INTERNAL_API_URL=http://backend:8000/api/v1
+      - NEXT_PUBLIC_ENABLE_DEMO_API=false
+      - NEXT_PUBLIC_DEFAULT_COUNTRY=KG
+      - NEXT_PUBLIC_DEFAULT_CURRENCY=KGS
+      - NEXT_PUBLIC_DEFAULT_TIMEZONE=Asia/Bishkek
+    restart: unless-stopped

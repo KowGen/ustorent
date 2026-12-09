@@ -1,0 +1,25 @@
+{
+  "name": "ustorent-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Маркетплейс аренды спецтехники, инструмента и услуг мастеров в Кыргызстане с Безопасной сделкой",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @ustorent/web dev",
+    "dev:all": "turbo run dev --parallel",
+    "dev:mobile": "pnpm --filter @ustorent/mobile start",
+    "generate:api": "pnpm --filter @ustorent/api-contract generate",
+    "build": "pnpm generate:api && pnpm --filter @ustorent/web build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "check": "pnpm generate:api && pnpm typecheck && pnpm lint && pnpm test"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.4",
+    "typescript": "^5.8.3"
+  }
+}
