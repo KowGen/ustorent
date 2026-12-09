@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "UstoRent КР",
+    "slug": "ustorent-kg",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "ustorent",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "plugins": ["expo-router", "expo-secure-store"]
+  }
+}
